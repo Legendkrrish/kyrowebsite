@@ -1,0 +1,27 @@
+[
+  {
+    "id": "bgmi",
+    "name": "KYRO BGMI",
+    "gameTitle": "BATTLEGROUNDS MOBILE INDIA",
+    "status": "TRIALS ACTIVE",
+    "tier": "PRO CIRCUIT",
+    "winRate": "52.5%",
+    "ranking": "BGIS / BMPS CONTENDERS",
+    "trophies": 0,
+    "description": "The official competitive championship roster of KYRO ESPORTS for Battlegrounds Mobile India. Tactical zone control, disciplined mechanical trades, and aggressive assault execution across national circuits.",
+    "bannerImage": "",
+    "players": []
+  },
+  {
+    "id": "freefire",
+    "name": "KYRO FREE FIRE",
+    "gameTitle": "FREE FIRE MAX",
+    "status": "TRIALS ACTIVE",
+    "tier": "NATIONAL LEAGUE",
+    "winRate": "53.0%",
+    "ranking": "FFWS / FFIC CONTENDERS",
+    "trophies": 0,
+    "description": "The official competitive championship roster of KYRO ESPORTS for Free Fire MAX. Lightning Gloo Wall placement, rapid close-quarter rush aggression, and disciplined end-game placement.",
+    "bannerImage": ""
+  }
+]

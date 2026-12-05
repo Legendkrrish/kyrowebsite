@@ -1,0 +1,41 @@
+[
+  {
+    "id": "op-apex-identity",
+    "title": "OPERATION RAJASTHAN APEX • 2026",
+    "category": "ESPORTS",
+    "year": "2026",
+    "client": "KYRO HEADQUARTERS",
+    "aspectRatio": "16/10",
+    "description": "The foundational visual identity system defining Kyro Esports: obsidian architecture, cyber-wolf particle geometry, and tactical typography.",
+    "deliverables": ["Brand Guidelines", "Broadcast Overlay Suite", "Holographic Stage Visuals", "Digital Design Tokens"],
+    "tags": ["Brand Guidelines", "Broadcast Overlay Suite", "Holographic Stage Visuals", "Digital Design Tokens"],
+    "image": "",
+    "featured": true
+  },
+  {
+    "id": "op-pro-jersey",
+    "title": "KYRO • PRO CYBER ARMOR JERSEY",
+    "category": "JERSEY",
+    "year": "2026",
+    "client": "KYRO MERCHANDISE LAB",
+    "aspectRatio": "3/4",
+    "description": "Next-gen athletic esports jersey with liquid-silver heat transfer badges, magnetic collar lock, and breathable carbon-weave fabrics.",
+    "deliverables": ["Physical Pro Jersey", "3D Apparel Simulation", "Campaign Photography", "E-commerce Asset Pack"],
+    "tags": ["Physical Pro Jersey", "3D Apparel Simulation", "Campaign Photography", "E-commerce Asset Pack"],
+    "image": "",
+    "featured": true
+  },
+  {
+    "id": "op-bgmi-championship",
+    "title": "BGIS GRAND FINALS KEY ART",
+    "category": "TOURNAMENT",
+    "year": "2026",
+    "client": "KRAFTON ESPORTS",
+    "aspectRatio": "3/4",
+    "description": "Cinematic key art for the national BGMI grand finals campaign, capturing the relentless predatory spirit of the wolf pack.",
+    "deliverables": ["Tournament Key Visual", "Social Match Graphics", "Animated Roster Reveals", "Arena LED Banners"],
+    "tags": ["Tournament Key Visual", "Social Match Graphics", "Animated Roster Reveals", "Arena LED Banners"],
+    "image": "",
+    "featured": true
+  }
+]
