@@ -2,27 +2,34 @@
 
 import React, { useRef } from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { ArrowUpRight, Send } from 'lucide-react';
 import { useAudio } from '../common/AudioEngine';
-import { HorizonCard, ScrollReveal } from '../common/ScrollReveal';
+import { DesktopScrollBridge, HorizonCard, ScrollReveal } from '../common/ScrollReveal';
+import { useIsDesktop } from '@/lib/useIsDesktop';
 
 export const HomeCta: React.FC = () => {
   const { playClick, playHover } = useAudio();
+  const isDesktop = useIsDesktop();
   const ctaRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ctaRef,
-    offset: ['start end', 'end start'],
-  });
+  const scrollYProgress = useMotionValue(0.5);
 
   const haloScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1.15, 0.92]);
   const haloOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.4, 1, 0.5]);
 
   return (
     <section ref={ctaRef} className="relative py-16 sm:py-24 md:py-32 bg-[#060403] overflow-x-clip">
-      {/* Scroll-linked balanced sunset & gold halo pulse */}
+      {isDesktop && (
+        <DesktopScrollBridge
+          targetRef={ctaRef}
+          offset={['start end', 'end start']}
+          progress={scrollYProgress}
+        />
+      )}
+
+      {/* Scroll-linked balanced sunset & gold halo pulse (desktop only) */}
       <motion.div
-        style={{ scale: haloScale, opacity: haloOpacity }}
+        style={isDesktop ? { scale: haloScale, opacity: haloOpacity } : undefined}
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-[radial-gradient(ellipse_at_center,rgba(234,88,12,0.065)_0%,transparent_70%)] pointer-events-none"
       />
 

@@ -2,18 +2,18 @@
 
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { useIsDesktop } from '@/lib/useIsDesktop';
+import { DesktopScrollBridge } from '../common/ScrollReveal';
 
 export const GlassStack: React.FC = () => {
   const stackRef = useRef<HTMLDivElement>(null);
+  const isDesktop = useIsDesktop();
   const [isHovered, setIsHovered] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: stackRef,
-    offset: ['start end', 'end start'],
-  });
+  const scrollYProgress = useMotionValue(0);
 
-  // 3 distinct Z-depth scroll speeds synced with Lenis
+  // 3 distinct Z-depth scroll speeds synced with Lenis on desktop only
   const yBack = useTransform(scrollYProgress, [0, 1], [30, -28]);
   const rotateBack = useTransform(scrollYProgress, [0, 1], [-1.8, 1.5]);
   const yMid = useTransform(scrollYProgress, [0, 1], [-18, 18]);
@@ -28,12 +28,20 @@ export const GlassStack: React.FC = () => {
       onMouseLeave={() => setIsHovered(false)}
       className="relative w-full h-[380px] sm:h-[480px] lg:h-[560px] flex items-center justify-center select-none"
     >
+      {isDesktop && (
+        <DesktopScrollBridge
+          targetRef={stackRef}
+          offset={['start end', 'end start']}
+          progress={scrollYProgress}
+        />
+      )}
+
       {/* Background calm warm ambient glow */}
       <div className="absolute w-[320px] sm:w-[480px] h-[320px] sm:h-[480px] bg-[radial-gradient(circle,rgba(229,184,66,0.1)_0%,transparent_70%)] pointer-events-none" />
 
       {/* LAYER 1 (BACK): STATS GRID & COORDINATES */}
       <motion.div
-        style={{ y: yBack, rotate: rotateBack }}
+        style={isDesktop ? { y: yBack, rotate: rotateBack } : undefined}
         className="absolute top-2 left-2 right-6 bottom-12 sm:top-4 sm:left-4 sm:right-10 sm:bottom-16"
       >
         <div
@@ -90,7 +98,7 @@ export const GlassStack: React.FC = () => {
 
       {/* LAYER 2 (MIDDLE): OFFICIAL WOLF EMBLEM */}
       <motion.div
-        style={{ y: yMid, scale: scaleMid }}
+        style={isDesktop ? { y: yMid, scale: scaleMid } : undefined}
         className="absolute top-8 left-6 right-2 bottom-6 sm:top-12 sm:left-10 sm:right-4 sm:bottom-8"
       >
         <div
@@ -98,14 +106,14 @@ export const GlassStack: React.FC = () => {
             isHovered ? '-translate-y-2' : ''
           }`}
         >
-          <div className="w-full h-full glass-card p-6 sm:p-8 border-[#E5B842]/25 bg-[#08080A]/90 backdrop-blur-md flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+          <div className="w-full h-full glass-card p-6 sm:p-8 border-[#E5B842]/25 bg-[#08080A]/90 flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
             {/* Wolf Mascot */}
             <div className="relative w-32 h-32 sm:w-52 sm:h-52 mb-3 sm:mb-4 transition-transform duration-500 group-hover:scale-105">
               <Image
                 src="/images/kyro-logo.png"
                 alt="KYRO WOLF"
                 fill
-                unoptimized
+                sizes="(max-width: 640px) 128px, 208px"
                 className="object-contain filter drop-shadow-[0_4px_24px_rgba(229,184,66,0.25)]"
               />
             </div>
@@ -124,7 +132,7 @@ export const GlassStack: React.FC = () => {
 
       {/* LAYER 3 (FRONT FLOATING BADGE): LIVE MATCH STATUS */}
       <motion.div
-        style={{ y: yFront, x: xFront }}
+        style={isDesktop ? { y: yFront, x: xFront } : undefined}
         className="absolute bottom-0 left-0 sm:bottom-2 sm:left-2 max-w-[230px] sm:max-w-[280px] z-20"
       >
         <div
@@ -132,7 +140,7 @@ export const GlassStack: React.FC = () => {
             isHovered ? '-translate-y-3' : ''
           }`}
         >
-          <div className="glass-card p-4 border-white/15 bg-black/90 shadow-[0_20px_40px_rgba(0,0,0,0.95)] backdrop-blur-md">
+          <div className="glass-card p-4 border-white/15 bg-black/90 shadow-[0_20px_40px_rgba(0,0,0,0.95)]">
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399] animate-pulse shrink-0" />
               <div>

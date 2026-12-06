@@ -16,28 +16,39 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
     if (isAdmin) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const isTouchOrSmall =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024;
+    if (prefersReducedMotion || isTouchOrSmall) return;
 
     const lenis = new Lenis({
-      duration: 0.85, // Snappy 120Hz/144Hz buttery glide
+      duration: 0.85, // Snappy 120Hz/144Hz buttery glide on desktop wheel
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 1.05,
-      touchMultiplier: 1.6,
       infinite: false,
     });
 
     lenisRef.current = lenis;
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
-    let rafId: number;
+    let rafId = 0;
     function raf(time: number) {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
       lenis.raf(time);
       rafId = requestAnimationFrame(raf);
     }
     rafId = requestAnimationFrame(raf);
+
+    const handleVisibility = () => {
+      if (!document.hidden && !rafId) {
+        rafId = requestAnimationFrame(raf);
+      }
+    };
 
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest('a');
@@ -57,10 +68,12 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
     };
 
     document.addEventListener('click', handleAnchorClick);
+    document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       document.removeEventListener('click', handleAnchorClick);
+      document.removeEventListener('visibilitychange', handleVisibility);
       lenis.destroy();
       lenisRef.current = null;
       delete (window as unknown as { __lenis?: Lenis }).__lenis;

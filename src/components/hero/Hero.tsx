@@ -3,18 +3,17 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { MagneticButton } from '../common/MagneticButton';
 import { useAudio } from '../common/AudioEngine';
 import { cachedFetch } from '@/lib/clientCache';
+import { useIsDesktop } from '@/lib/useIsDesktop';
+import { DesktopScrollBridge } from '../common/ScrollReveal';
 
 export const Hero: React.FC = () => {
   const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
+  const isDesktop = useIsDesktop();
+  const scrollYProgress = useMotionValue(0);
 
   const glowY = useTransform(scrollYProgress, [0, 1], [0, 80]);
   const glowScale = useTransform(scrollYProgress, [0, 1], [1, 1.18]);
@@ -66,8 +65,15 @@ export const Hero: React.FC = () => {
       className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-x-clip pt-24 sm:pt-28 pb-8 sm:pb-10 bg-[#040406] select-none"
     >
       {/* Atmospheric Balanced Sunset Amber Glows */}
+      {isDesktop && (
+        <DesktopScrollBridge
+          targetRef={heroRef}
+          offset={['start start', 'end start']}
+          progress={scrollYProgress}
+        />
+      )}
       <motion.div
-        style={{ y: glowY, scale: glowScale }}
+        style={isDesktop ? { y: glowY, scale: glowScale } : undefined}
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] h-[750px] bg-[radial-gradient(ellipse_at_center,rgba(234,88,12,0.072)_0%,rgba(229,184,66,0.04)_45%,transparent_72%)] pointer-events-none"
       />
       <div className="absolute bottom-10 left-10 w-[520px] h-[520px] bg-[radial-gradient(circle,rgba(234,88,12,0.032)_0%,transparent_70%)] pointer-events-none" />
@@ -77,11 +83,11 @@ export const Hero: React.FC = () => {
           ════════════════════════════════════════════════════ */}
       <div className="relative z-10 my-auto py-5 sm:py-12 px-4 flex flex-col items-center justify-center text-center">
         {/* PROMINENT OFFICIAL MASCOT LOGO WITH SCROLL DEPTH */}
-        <motion.div style={{ y: logoY, scale: logoScale, opacity: logoOpacity }}>
+        <motion.div style={isDesktop ? { y: logoY, scale: logoScale, opacity: logoOpacity } : undefined}>
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-24 h-24 sm:w-40 sm:h-40 md:w-48 md:h-48 mb-4 sm:mb-6 group cursor-pointer"
           >
             {/* Radial Warm Glow Breathing Aura (pure CSS compositor thread) */}
@@ -90,14 +96,14 @@ export const Hero: React.FC = () => {
               src="/images/kyro-logo.png"
               alt="KYRO Official Mascot Logo"
               fill
-              unoptimized
+              sizes="(max-width: 640px) 96px, (max-width: 768px) 160px, 192px"
               className="object-contain transition-transform duration-300 group-hover:scale-105"
               priority
             />
           </motion.div>
         </motion.div>
 
-        <motion.div style={{ y: titleY, opacity: titleOpacity }} className="flex flex-col items-center">
+        <motion.div style={isDesktop ? { y: titleY, opacity: titleOpacity } : undefined} className="flex flex-col items-center">
           {/* PRIMARY BOLD TYPOGRAPHY: KYRO */}
           <motion.h1
             initial={{ opacity: 0, y: 14 }}

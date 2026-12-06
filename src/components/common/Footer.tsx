@@ -92,7 +92,6 @@ export const Footer: React.FC = () => {
                   alt="KYRO Logo"
                   width={40}
                   height={40}
-                  unoptimized
                   className="object-contain"
                 />
               </div>

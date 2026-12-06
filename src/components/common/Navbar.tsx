@@ -112,7 +112,7 @@ export const Navbar: React.FC = () => {
                 ? '0 20px 48px -10px rgba(0,0,0,0.78), 0 0 0 1px rgba(255,255,255,0.24), inset 0 2px 3px rgba(255,255,255,0.44), inset 0 -2px 4px rgba(0,0,0,0.42), inset 2px 0 6px rgba(255,255,255,0.14), inset -2px 0 6px rgba(255,255,255,0.14)'
                 : '0 18px 42px -10px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,255,255,0.24), inset 0 2px 3px rgba(255,255,255,0.48), inset 0 -2px 4px rgba(0,0,0,0.35), inset 2px 0 6px rgba(255,255,255,0.15), inset -2px 0 6px rgba(255,255,255,0.15)',
             }}
-            className={`relative overflow-hidden mx-auto flex items-center justify-between transition-[max-width,background,box-shadow] duration-300 ease-out rounded-2xl px-4 sm:px-5 md:px-6 py-2 md:py-2.5 ${
+            className={`kyro-nav-glass relative overflow-hidden mx-auto flex items-center justify-between transition-[max-width] duration-300 ease-out rounded-2xl px-4 sm:px-5 md:px-6 py-2 md:py-2.5 ${
               isScrolled ? 'max-w-5xl' : 'max-w-7xl'
             }`}
           >
@@ -153,7 +153,6 @@ export const Navbar: React.FC = () => {
                   alt="KYRO ESPORTS Logo"
                   width={40}
                   height={40}
-                  unoptimized
                   className="object-contain transition-transform duration-300 group-hover:scale-110"
                   priority
                 />
@@ -228,7 +227,7 @@ export const Navbar: React.FC = () => {
               <button
                 onClick={toggleMobileMenu}
                 aria-label="Toggle navigation menu"
-                className="w-10 h-10 rounded-xl bg-gradient-to-b from-white/[0.24] via-white/[0.08] to-white/[0.04] backdrop-blur-xl shadow-[0_6px_16px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.28),inset_0_1.5px_1.5px_rgba(255,255,255,0.55),inset_0_-1.5px_2px_rgba(0,0,0,0.3)] flex items-center justify-center text-white active:scale-95 transition-all cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-gradient-to-b from-white/[0.24] via-white/[0.08] to-white/[0.04] shadow-[0_6px_16px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.28),inset_0_1.5px_1.5px_rgba(255,255,255,0.55),inset_0_-1.5px_2px_rgba(0,0,0,0.3)] flex items-center justify-center text-white active:scale-95 transition-transform cursor-pointer"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -242,11 +241,11 @@ export const Navbar: React.FC = () => {
         {mobileMenuOpen && (
           <motion.div
             data-lenis-prevent="true"
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 h-[100dvh] z-40 bg-[#050508]/85 backdrop-blur-2xl saturate-150 flex flex-col justify-between p-4 sm:p-6 pt-24 pb-8 overflow-y-auto overscroll-contain lg:hidden"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="kyro-nav-drawer fixed inset-0 h-[100dvh] z-40 bg-[#050508]/90 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 pt-24 pb-8 overflow-y-auto overscroll-contain lg:hidden"
           >
             <div className="flex flex-col space-y-2.5 sm:space-y-3 relative z-10">
               <div className="text-[10px] font-mono tracking-[0.3em] text-[#E5B842] uppercase mb-1 font-bold">

@@ -10,10 +10,10 @@ export const PageTransition: React.FC<{ children: React.ReactNode }> = ({ childr
   return (
     <motion.div
       key={pathname}
-      initial={{ opacity: 0.72, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0.85 }}
+      animate={{ opacity: 1 }}
       transition={{
-        duration: 0.22,
+        duration: 0.18,
         ease: [0.16, 1, 0.3, 1],
       }}
       className="w-full relative min-h-screen"

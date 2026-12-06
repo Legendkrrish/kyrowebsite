@@ -1,17 +1,16 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useScroll } from 'framer-motion';
+import { motion, useMotionValue } from 'framer-motion';
 import { TIMELINE_MILESTONES } from '@/data/timeline';
 import { cachedFetch } from '@/lib/clientCache';
-import { ScrollReveal } from '../common/ScrollReveal';
+import { DesktopScrollBridge, ScrollReveal } from '../common/ScrollReveal';
+import { useIsDesktop } from '@/lib/useIsDesktop';
 
 export const Timeline: React.FC = () => {
   const spineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: spineRef,
-    offset: ['start 72%', 'end 65%'],
-  });
+  const isDesktop = useIsDesktop();
+  const scrollYProgress = useMotionValue(1);
   const [milestones, setMilestones] = React.useState(TIMELINE_MILESTONES);
 
   React.useEffect(() => {
@@ -42,11 +41,18 @@ export const Timeline: React.FC = () => {
 
         {/* VERTICAL TIMELINE WITH LIVE SCROLL-DRAWN LIQUID-GOLD SPINE */}
         <div ref={spineRef} className="relative">
+          {isDesktop && (
+            <DesktopScrollBridge
+              targetRef={spineRef}
+              offset={['start 72%', 'end 65%']}
+              progress={scrollYProgress}
+            />
+          )}
           {/* Spine fade container so ends dissolve smoothly into darkness */}
           <div className="absolute top-0 bottom-0 left-4 sm:left-1/2 -translate-x-1/2 w-2 flex justify-center pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)]">
             <div className="w-px h-full bg-white/10" />
             <motion.div
-              style={{ scaleY: scrollYProgress }}
+              style={isDesktop ? { scaleY: scrollYProgress } : undefined}
               className="absolute top-0 bottom-0 w-[1.5px] origin-top bg-gradient-to-b from-[#EA580C] via-[#E5B842] to-[#FFF3CC] shadow-[0_0_12px_rgba(229,184,66,0.45)]"
             />
           </div>

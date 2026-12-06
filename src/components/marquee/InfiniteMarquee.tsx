@@ -1,8 +1,18 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useVelocity, useSpring, useTransform } from 'framer-motion';
+import {
+  motion,
+  MotionValue,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from 'framer-motion';
 import { cachedFetch } from '@/lib/clientCache';
+import { useIsDesktop } from '@/lib/useIsDesktop';
 
 const MARQUEE_ITEMS = [
   'KYRO ESPORTS',
@@ -15,18 +25,36 @@ const MARQUEE_ITEMS = [
   'CHAMPIONSHIP CULTURE',
 ];
 
-export const InfiniteMarquee: React.FC = () => {
-  const marqueeRef = useRef<HTMLDivElement>(null);
-  const [items, setItems] = React.useState<string[]>(MARQUEE_ITEMS);
-
+function DesktopMarqueeScrollBridge({
+  marqueeRef,
+  skewX,
+  xShift,
+}: {
+  marqueeRef: React.RefObject<HTMLDivElement | null>;
+  skewX: MotionValue<number>;
+  xShift: MotionValue<number>;
+}) {
   const { scrollY, scrollYProgress } = useScroll({
     target: marqueeRef,
     offset: ['start end', 'end start'],
   });
   const scrollVelocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(scrollVelocity, { damping: 45, stiffness: 320 });
-  const skewX = useTransform(smoothVelocity, [-1800, 1800], [-2.5, 2.5]);
-  const xShift = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const mappedSkew = useTransform(smoothVelocity, [-1800, 1800], [-2.5, 2.5]);
+  const mappedShift = useTransform(scrollYProgress, [0, 1], [36, -36]);
+
+  useMotionValueEvent(mappedSkew, 'change', (v) => skewX.set(v));
+  useMotionValueEvent(mappedShift, 'change', (v) => xShift.set(v));
+  return null;
+}
+
+export const InfiniteMarquee: React.FC = () => {
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const isDesktop = useIsDesktop();
+  const [items, setItems] = React.useState<string[]>(MARQUEE_ITEMS);
+
+  const skewX = useMotionValue(0);
+  const xShift = useMotionValue(0);
 
   React.useEffect(() => {
     cachedFetch<{ marqueeItems?: string[] }>('/api/admin/settings')
@@ -43,6 +71,10 @@ export const InfiniteMarquee: React.FC = () => {
       ref={marqueeRef}
       className="relative py-7 bg-[#040404] border-y border-white/[0.06] overflow-hidden select-none"
     >
+      {isDesktop && (
+        <DesktopMarqueeScrollBridge marqueeRef={marqueeRef} skewX={skewX} xShift={xShift} />
+      )}
+
       {/* Subtle center warm radial aura */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,184,66,0.045)_0%,transparent_70%)] pointer-events-none" />
 
@@ -50,12 +82,12 @@ export const InfiniteMarquee: React.FC = () => {
       <div className="absolute top-0 bottom-0 left-0 w-24 sm:w-48 bg-gradient-to-r from-[#040404] to-transparent z-10 pointer-events-none" />
       <div className="absolute top-0 bottom-0 right-0 w-24 sm:w-48 bg-gradient-to-l from-[#040404] to-transparent z-10 pointer-events-none" />
 
-      {/* Scroll-velocity reactive momentum track */}
-      <motion.div style={{ skewX, x: xShift }}>
+      {/* Pure CSS GPU marquee; scroll-velocity physics added on desktop only */}
+      <motion.div style={isDesktop ? { skewX, x: xShift } : undefined}>
         {/* TRACK 1 */}
-        <div className="flex w-max animate-marquee space-x-8">
-          {[...Array(4)].map((_, listIdx) => (
-            <div key={listIdx} className="flex items-center space-x-8">
+        <div className="flex w-max animate-marquee">
+          {[0, 1].map((listIdx) => (
+            <div key={listIdx} className="flex items-center space-x-8 pr-8">
               {items.map((item, i) => (
                 <div key={i} className="flex items-center space-x-8">
                   <span
