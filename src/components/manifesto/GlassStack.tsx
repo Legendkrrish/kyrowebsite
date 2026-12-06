@@ -106,7 +106,13 @@ export const GlassStack: React.FC = () => {
             isHovered ? '-translate-y-2' : ''
           }`}
         >
-          <div className="w-full h-full glass-card p-6 sm:p-8 border-[#E5B842]/25 bg-[#08080A]/90 flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+          <div
+            style={{
+              background:
+                'linear-gradient(145deg, #16110D 0%, #0C0907 58%, #070504 100%)',
+            }}
+            className="w-full h-full glass-card p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_20px_50px_rgba(0,0,0,0.88)]"
+          >
             {/* Wolf Mascot */}
             <div className="relative w-32 h-32 sm:w-52 sm:h-52 mb-3 sm:mb-4 transition-transform duration-500 group-hover:scale-105">
               <Image
@@ -140,7 +146,12 @@ export const GlassStack: React.FC = () => {
             isHovered ? '-translate-y-3' : ''
           }`}
         >
-          <div className="glass-card p-4 border-white/15 bg-black/90 shadow-[0_20px_40px_rgba(0,0,0,0.95)]">
+          <div
+            style={{
+              background: 'linear-gradient(145deg, #17120E 0%, #090705 100%)',
+            }}
+            className="glass-card p-4 shadow-[0_20px_40px_rgba(0,0,0,0.95)]"
+          >
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399] animate-pulse shrink-0" />
               <div>
